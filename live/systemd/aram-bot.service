@@ -1,0 +1,23 @@
+[Unit]
+Description=LoL Mobi Bot (Teemo chia doi + ARAM diem danh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aram
+Group=aram
+WorkingDirectory=/var/lib/aram-bot
+EnvironmentFile=/etc/aram-bot/env
+Environment=DATA_DIR=/var/lib/aram-bot/teemo
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/aram-bot/.venv/bin/python -u /opt/aram-bot/bot.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/aram-bot
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

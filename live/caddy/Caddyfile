@@ -1,0 +1,31 @@
+anh.dinternguyen.com {
+	@app path / /healthz /dashboard /dashboard/ /api/* /oauth/*
+	handle @app {
+		request_body {
+			max_size 31GB
+		}
+		reverse_proxy 127.0.0.1:8787 {
+			transport http {
+				read_timeout 12h
+				write_timeout 12h
+			}
+		}
+	}
+	handle_path /alutl-api/* {
+		reverse_proxy 127.0.0.1:8765
+	}
+	handle {
+		respond 404
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}
+
+bot.dinternguyen.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:8000
+}

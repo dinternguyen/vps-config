@@ -1,0 +1,8 @@
+[Unit]
+Description=Day log LoL Mobi Bot (aram-bot) len Dropbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/aram-log-dropbox.py

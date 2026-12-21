@@ -1,0 +1,13 @@
+[Unit]
+Description=Tuong lua anh (chi mo 22/80/443)
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/anh/firewall.nft
+ExecStop=/usr/sbin/nft delete table inet anh_fw
+
+[Install]
+WantedBy=multi-user.target

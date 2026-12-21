@@ -1,0 +1,21 @@
+[Unit]
+Description=anh - backup anh iPhone len Google Photos + Dropbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=anh
+Group=anh
+WorkingDirectory=/opt/anh
+Environment=ANH_CONFIG=/etc/anh/config.toml
+ExecStart=/opt/anh/.venv/bin/python -m anhsrv serve
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/anh
+
+[Install]
+WantedBy=multi-user.target
